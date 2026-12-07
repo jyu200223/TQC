@@ -1,43 +1,34 @@
-
-import java.util.LinkedHashSet;
-import java.util.Random;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.util.Date;
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-public class JPD402{
+public class JPD402 {
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
 
-        try {
-            // 輸入亂數種子
-            int s = sc.nextInt();
+	public static void main(String[] args) {
+		try {
+			Scanner sc = new Scanner(System.in);
+			// TO DO
+			DateTimeFormatter f = DateTimeFormatter.BASIC_ISO_DATE;
+			LocalDate a = LocalDate.parse(sc.next(), f);
+			LocalDate b = LocalDate.parse(sc.next(), f);
+			ChronoUnit.DAYS.between(a, b);
+			System.out.println(Math.abs(ChronoUnit.DAYS.between(a, b)));
+	
+			SimpleDateFormat sdf;			// TO DO
 
-            // 檢查是否介於 1~100
-            if (s < 1 || s > 100) {
-                throw new Exception();
-            }
 
-            // 建立亂數產生器
-            Random random = new Random(s);
 
-            // 使用 LinkedHashSet 避免重複
-            LinkedHashSet<Integer> a = new LinkedHashSet<>();
+		} catch (Exception ex) {
+			System.out.print("error");
+			return;
+		}
+	}
 
-            // 產生10個不重複的亂數
-            while (a.size() < 10) {
-                a.add(random.nextInt(100) + 1);
-            }
-
-            // 輸出亂數，數字之間以空格隔開
-            for (int i : a) {
-                System.out.print(i + " ");
-            }
-
-        } catch (Exception ex) {
-            System.out.print("error");
-            return;
-        }
-
-        sc.close();
-    }
+			// TO DO
 }
